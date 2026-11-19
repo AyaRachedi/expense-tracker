@@ -21,3 +21,6 @@ frontend/build/
 
 # IDE
 .vscode/
+# git add .
+# git commit -m "Create transaction model"
+# git push
