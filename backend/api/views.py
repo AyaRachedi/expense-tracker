@@ -4,7 +4,7 @@ from .models import Transaction
 from .serializers import TransactionSerializer
 
 # Create your views here.
-class   TransactionListCreateView(generics.ListCreateAPIView):
+class TransactionListCreateView(generics.ListCreateAPIView):
     queryset=Transaction.objects.all()
     serializer_class=TransactionSerializer
 
