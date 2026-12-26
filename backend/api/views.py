@@ -1,15 +1,22 @@
-from django.shortcuts import render
 from rest_framework import generics
+
 from .models import Transaction
 from .serializers import TransactionSerializer
 
-# Create your views here.
+
 class TransactionListCreateView(generics.ListCreateAPIView):
-    queryset=Transaction.objects.all()
-    serializer_class=TransactionSerializer
+    serializer_class = TransactionSerializer
+
+    def get_queryset(self):
+        return Transaction.objects.filter(owner=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
 
 class TransactionRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset=Transaction.objects.all()
-    serializer_class=TransactionSerializer
-    lookup_field="id"
-    
+    serializer_class = TransactionSerializer
+    lookup_field = "id"
+
+    def get_queryset(self):
+        return Transaction.objects.filter(owner=self.request.user)

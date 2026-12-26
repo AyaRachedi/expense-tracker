@@ -1,0 +1,55 @@
+@base = http://localhost:8000/api/auth
+
+### 0. Récupérer le token CSRF (à relancer avant chaque POST après un login)
+# @name csrf
+GET {{base}}/csrf/
+
+### 1. Register
+POST {{base}}/register/
+Content-Type: application/json
+X-CSRFToken: {{csrf.response.body.$.csrfToken}}
+
+{
+  "username": "aya",
+  "email": "aya@example.com",
+  "password1": "MonMotDePasse123!",
+  "password2": "MonMotDePasse123!"
+}
+
+### 2. Me
+GET {{base}}/me/
+
+### 3. Login
+POST {{base}}/login/
+Content-Type: application/json
+X-CSRFToken: {{csrf.response.body.$.csrfToken}}
+
+{
+  "username": "aya",
+  "password": "MonMotDePasse123!"
+}
+
+### 4. Login avec un mauvais mot de passe
+POST {{base}}/login/
+Content-Type: application/json
+X-CSRFToken: {{csrf.response.body.$.csrfToken}}
+
+{
+  "username": "aya",
+  "password": "faux"
+}
+
+### 5. Register invalide (mots de passe différents)
+POST {{base}}/register/
+Content-Type: application/json
+X-CSRFToken: {{csrf.response.body.$.csrfToken}}
+
+{
+  "username": "bob",
+  "password1": "MonMotDePasse123!",
+  "password2": "autrechose"
+}
+
+### 6. Logout
+POST {{base}}/logout/
+X-CSRFToken: {{csrf.response.body.$.csrfToken}}
